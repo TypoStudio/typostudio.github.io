@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B2XZ82PZVR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || []
+    function gtag() { dataLayer.push(arguments) }
+    gtag('js', new Date())
+
+    gtag('config', 'G-B2XZ82PZVR');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" href="../../fonts/press-start-2p/PressStart2P-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../fonts/press-start-2p/font.css">
+  <title>우리동네 씨이오</title>
+  <style>
+    @font-face {
+      font-family: Galmuri11;
+      src: url('../../fonts/galmuri/Galmuri11.woff2') format('woff2');
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      min-height: 100vh;
+      padding: 40px 0 0;
+      background: #e8e8e8;
+      font-family: 'Press Start 2P', monospace;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: min(1100px, calc(100vw - 40px));
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      font-weight: 400;
+      color: #333;
+      margin: 0;
+    }
+
+    .back-link,
+    .store-link,
+    .coffee-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      color: #333;
+      font-family: inherit;
+      font-size: 0.65rem;
+      line-height: 1.8;
+      text-decoration: none;
+    }
+
+    .back-link:hover,
+    .back-link:focus-visible,
+    .store-link:hover,
+    .store-link:focus-visible,
+    .coffee-link:hover,
+    .coffee-link:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+
+    /* 앱 아이콘, 설명, 기술 스택 */
+    .about {
+      display: flex;
+      align-items: flex-start;
+      gap: 28px;
+      width: min(1100px, calc(100vw - 40px));
+      padding-top: 40px;
+    }
+
+    .about img {
+      flex: none;
+      width: 96px;
+      height: 96px;
+      border-radius: 22%;
+    }
+
+    .about-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      max-width: 760px;
+    }
+
+    .about p {
+      font-family: Galmuri11, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      word-break: keep-all;
+    }
+
+    .about .name {
+      font-size: 1.2rem;
+    }
+
+    .spec {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      list-style: none;
+      font-size: 0.6rem;
+    }
+
+    .spec li {
+      padding: 8px 10px;
+      border: 3px solid currentColor;
+    }
+
+    /* index.html 액자와 같은 테두리에 스크린샷을 넣는다 */
+    .frame-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      width: min(1440px, 100vw);
+      padding: 60px 20px 0;
+    }
+
+    .frame {
+      width: min(220px, calc(100vw - 40px));
+      padding: 18px;
+      background: #f0f0f0;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      box-shadow: 0 6px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .tablets .frame {
+      width: min(240px, calc(100vw - 40px));
+    }
+
+    .frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #ffffff;
+      outline: 0.5px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .frame a {
+      display: block;
+      cursor: zoom-in;
+    }
+
+    /* 액자를 누르면 큰 스크린샷을 화면 가운데에 띄운다 */
+    .lightbox {
+      margin: auto;
+      padding: 0;
+      border: 0;
+      outline: none;
+      max-width: none;
+      max-height: none;
+      background: transparent;
+      overflow: visible;
+      cursor: zoom-out;
+    }
+
+    .lightbox::backdrop {
+      background: rgba(0, 0, 0, 0.82);
+    }
+
+    .lightbox img {
+      display: block;
+      width: min(94vw, calc(94vh * var(--ratio)));
+      aspect-ratio: var(--ratio);
+      background: center / cover no-repeat;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      padding-bottom: 20px;
+      color: #888;
+      font-size: 0.9em;
+    }
+
+    /* 8비트 LCD 픽셀 테마 — 액자는 영향 없음 */
+    :root {
+      --lcd-bg: #c9c9c9;        /* 하단 하드웨어 배경 패널 색상 (회색) */
+      --pixel-color: #65676a;   /* 픽셀 소자 자체의 색상 */
+    }
+
+    body.pixel-theme {
+      background-color: var(--lcd-bg);
+      background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    body.pixel-theme h3,
+    body.pixel-theme .back-link,
+    body.pixel-theme .store-link,
+    body.pixel-theme .coffee-link,
+    body.pixel-theme .spec,
+    body.pixel-theme footer {
+      font-family: 'Press Start 2P', monospace;
+      color: var(--pixel-color);
+      image-rendering: pixelated;
+      /* 픽셀 도트가 배경에 드리우는 그림자 */
+      text-shadow: 3px 3px 3px rgba(83, 83, 83, 0.25);
+    }
+
+    body.pixel-theme .about p {
+      color: #4c4e51;
+    }
+
+    body.pixel-theme h3 {
+      font-size: 1.4rem;
+    }
+
+    body.pixel-theme footer {
+      font-size: 0.6rem;
+      line-height: 1.8;
+    }
+
+    /* Responsive styles */
+    @media (max-width: 1100px) {
+      body {
+        padding-top: 80px;
+      }
+
+      footer {
+        margin-top: 20px;
+        padding-bottom: 20px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+
+      .about {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .frame,
+      .tablets .frame {
+        width: min(300px, calc(100vw - 40px));
+      }
+    }
+  </style>
+</head>
+
+<body class="body-layout pixel-theme">
+  <div class="header">
+    <h3>WooDongCEO</h3>
+    <a class="back-link" href="../../">&lt; Back</a>
+  </div>
+  <div class="about">
+    <img src="icon.webp" width="256" height="256" alt="우리동네씨이오 앱 아이콘">
+    <div class="about-text">
+      <p class="name">우리동네씨이오 — 나만의 성공 창업 여정</p>
+      <p>사업 아이템 선정부터 창업 노하우 학습까지, 나만의 창업 여정을 돕는 창업 정보 플랫폼입니다. 프랜차이즈, 공유주방, 밀키트, 스마트스토어 가운데 데이터 매칭으로 나에게 맞는 창업 아이템을 찾아 줍니다. 숨은 고수의 창업 스토리와 MD 추천 아이템, 매일 새로운 창업백서로 노하우와 정부지원 정책 소식을 전합니다.</p>
+      <p lang="en">Start your own business journey, from picking a business idea to learning how to run it. Browse franchises, shared kitchens, meal kits and online stores, and get startup ideas matched to you by data. Read founders' stories, MD picks and a new startup guide every day, with news on government support.</p>
+      <ul class="spec" lang="en" aria-label="Tech spec">
+        <li>Meteor.js</li>
+        <li>Flutter</li>
+        <li>iOS</li>
+        <li>Android</li>
+        <li>Firebase</li>
+      </ul>
+      <a class="store-link" lang="en" href="https://play.google.com/store/apps/details?id=io.smartlink.mobile.ceokim" target="_blank" rel="noopener noreferrer"
+        onclick="if (typeof gtag === 'function') gtag('event', 'link_click', { link_type: 'store', frame: 'WOORIDONGNECEO', link_url: this.href })">Google Play &gt;</a>
+    </div>
+  </div>
+  <div class="frame-container">
+    <div class="frame"><a href="wooceo-1.webp"><img src="wooceo-1-thumb.webp" width="1242" height="2208" alt="NO.1 창업 정보 플랫폼 우리동네씨이오. 창업 아이템부터 노하우까지, 나 혼자 시작하는 성공 창업 준비"></a></div>
+    <div class="frame"><a href="wooceo-2.webp"><img src="wooceo-2-thumb.webp" width="1620" height="2880" alt="홈, 맞춤 추천, 창업 비용 화면이 담긴 스마트폰 세 대"></a></div>
+    <div class="frame"><a href="wooceo-3.webp"><img src="wooceo-3-thumb.webp" width="1620" height="2880" alt="당신에게 딱 맞는 창업 아이템. 업종별 아이템 목록 화면"></a></div>
+    <div class="frame"><a href="wooceo-4.webp"><img src="wooceo-4-thumb.webp" width="1620" height="2880" alt="성공을 위한 필수 노하우. 창업자 이야기를 소개하는 아이템 탐색 화면"></a></div>
+    <div class="frame"><a href="wooceo-5.webp"><img src="wooceo-5-thumb.webp" width="1620" height="2880" alt="찾기 힘든 모든 창업 정보. 정부지원 사업 목록 화면"></a></div>
+  </div>
+  <div class="frame-container tablets">
+    <div class="frame"><a href="wooceo-pad-1.webp"><img src="wooceo-pad-1-thumb.webp" width="2048" height="2732" alt="태블릿 화면: NO.1 창업 정보 플랫폼 우리동네씨이오"></a></div>
+    <div class="frame"><a href="wooceo-pad-2.webp"><img src="wooceo-pad-2-thumb.webp" width="2048" height="2732" alt="태블릿 화면: 맞춤 추천과 창업 비용 화면"></a></div>
+    <div class="frame"><a href="wooceo-pad-3.webp"><img src="wooceo-pad-3-thumb.webp" width="2048" height="2732" alt="태블릿 화면: 업종별 아이템 목록"></a></div>
+    <div class="frame"><a href="wooceo-pad-4.webp"><img src="wooceo-pad-4-thumb.webp" width="2048" height="2732" alt="태블릿 화면: 창업자 이야기를 소개하는 아이템 탐색"></a></div>
+    <div class="frame"><a href="wooceo-pad-5.webp"><img src="wooceo-pad-5-thumb.webp" width="2048" height="2732" alt="태블릿 화면: 정부지원 사업 목록"></a></div>
+  </div>
+  <dialog class="lightbox" id="lightbox"><img alt=""></dialog>
+  <script>
+    const lightbox = document.getElementById('lightbox')
+    const lightboxImage = lightbox.querySelector('img')
+    document.querySelectorAll('.frame a').forEach(link =>
+    {
+      link.addEventListener('click', e =>
+      {
+        if (!lightbox.showModal) return // 지원하지 않으면 링크대로 큰 스크린샷을 연다
+        e.preventDefault()
+        const thumb = link.querySelector('img')
+        // 큰 스크린샷이 내려오는 동안에는 이미 받은 작은 것을 깔아 둔다.
+        lightboxImage.style.setProperty('--ratio', thumb.width / thumb.height)
+        lightboxImage.style.backgroundImage = `url("${thumb.currentSrc || thumb.src}")`
+        lightboxImage.alt = thumb.alt
+        lightboxImage.src = link.href
+        lightbox.showModal()
+      })
+    })
+    lightbox.addEventListener('click', () => lightbox.close())
+  </script>
+  <footer class="footer-content">
+    <a class="coffee-link" href="https://buymeacoffee.com/typ0s2d10" target="_blank" rel="noopener noreferrer"
+      onclick="if (typeof gtag === 'function') gtag('event', 'link_click', { link_type: 'coffee', link_url: 'https://buymeacoffee.com/typ0s2d10' })">Buy me a coffee</a>
+    <p>&copy; 2026 TypoStudio. All rights reserved.</p>
+  </footer>
+</body>

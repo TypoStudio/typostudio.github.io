@@ -12,6 +12,10 @@ Worker는 Google의 검증 결과와 호스트명이 모두 일치하면 무작�
 wrangler deploy --secrets-file .dev.vars
 ```
 
+## 열람 알림
+
+Worker 시크릿 `RESUME_NOTIFY_TO`는 이력서 소유자의 이메일 주소입니다. 이 주소로 가입한 Resend 계정의 발송용 API 키를 이 디렉터리에서 `wrangler secret put RESEND_API_KEY`로 등록하면 알림이 활성화됩니다. Worker는 유효한 열람 키로 본문을 복호화한 뒤 한국 시간 기준 열람 시각, 접속 IP, IP로 추정한 국가·지역·도시를 보냅니다. 발송 오류는 Worker 콘솔에 기록합니다.
+
 ## 본문 수정
 
 편집할 파일은 `private/resume.html`입니다. Git에는 AES-GCM으로 암호화한 `sealed.json`을 저장합니다. `.dev.vars`의 `RESUME_CONTENT_KEY`는 비밀번호 관리자에도 보관하십시오. 새 작업 환경에서는 같은 키를 복원한 후 아래 첫 번째 명령으로 HTML을 열 수 있습니다. 두 번째 명령은 수정한 HTML을 새로 암호화합니다.

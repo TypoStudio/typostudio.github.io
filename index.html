@@ -114,6 +114,16 @@
       .loading-frame::before { animation: none; }
     }
 
+    /* 캔버스 좌표에 맞춰 놓는 섹션 제목 (위치는 setupAndDraw에서 지정) */
+    .frame-container .section-title {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: top left;
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+
     footer {
       text-align: center;
       margin-top: 50px;
@@ -213,6 +223,7 @@
   <div class="frame-container" style="position: relative; width: 1100px; margin: 0 auto; padding-bottom: 50px;">
     <canvas id="canvas" aria-busy="true"><ul id="project-list"></ul></canvas>
     <div id="loading-frame" class="loading-frame" role="status" aria-label="Loading gallery"></div>
+    <h3 id="section-title" class="section-title">Work Portfolio</h3>
   </div>
   <script defer src="./poster-shapes.js"></script>
   <script defer src="./poster-type.js"></script>
@@ -426,7 +437,8 @@
         }
       },
       {
-        text: "RESUME", link: "https://typ0s2d10-resume.typ0s2d10.workers.dev/", repo: null,
+        // section: 이 액자부터 새 줄에서 Work Portfolio 섹션이 시작된다.
+        text: "RESUME", link: "https://typ0s2d10-resume.typ0s2d10.workers.dev/", repo: null, section: true,
         palette: ["#294861", "#476e86", "#748a98"],
         en: {
           keywords: ["Build", "Code"], terms: ["design", "team", "tools", "work"],
@@ -435,6 +447,20 @@
         ko: {
           title: "이력서", keywords: ["개발", "경력"], terms: ["설계", "운영", "코드", "기술"],
           passage: "개발자의 경력서를 엽니다. 웹과 모바일 소프트웨어의 설계부터 코드 작성, 서비스 운영까지 이어지는 개발 경험을 살펴보십시오."
+        }
+      },
+      {
+        text: "WOORI\nDONGNE\nCEO", link: "./portfolio/wooceo/", repo: null,
+        palette: ["#235a96", "#c58a1f", "#5d8fb5"],
+        // Store listing adapted excerpt — https://play.google.com/store/apps/details?id=io.smartlink.mobile.ceokim
+        // 기술 스택 이름은 좁은 형상에서도 빠지지 않도록 keywords에 둔다.
+        en: {
+          keywords: ["Idea", "Firebase", "Flutter", "Meteor", "Android", "iOS"], terms: ["shop", "data", "guide", "news"],
+          passage: "Start your own business journey, from picking a business idea to learning how to run it. Browse franchises, shared kitchens, meal kits and online stores, and get startup ideas matched to you by data. Read founders' stories, MD picks and a new startup guide every day, with news on government support. Built with Meteor.js and Flutter for iOS and Android, with Firebase."
+        },
+        ko: {
+          title: "우리동네\n씨이오", keywords: ["창업", "Flutter", "Meteor.js", "Firebase", "Android", "iOS"], terms: ["아이템", "노하우", "프랜차이즈", "매칭"],
+          passage: "사업 아이템 선정부터 창업 노하우 학습까지, 나만의 창업 여정을 돕는 창업 정보 플랫폼입니다. 프랜차이즈, 공유주방, 밀키트, 스마트스토어 가운데 데이터 매칭으로 나에게 맞는 창업 아이템을 찾아 줍니다. 숨은 고수의 창업 스토리와 MD 추천 아이템, 매일 새로운 창업백서로 노하우와 정부지원 정책 소식을 전합니다. Meteor.js, Flutter, Firebase로 만든 iOS·Android 앱입니다."
         }
       },
     ]
@@ -507,14 +533,21 @@
       const viewportW = document.documentElement.clientWidth
       const cols = viewportW <= 512 ? 1 : viewportW <= 1024 ? 2 : 4
       const padding = cols === 1 ? 16 : 60
-      const rows = Math.ceil(framesData.length / cols)
-      const cellX = i => padding + (i % cols) * (frameW + spacing)
-      const cellY = i => padding + Math.floor(i / cols) * (frameH + rowGap)
+      // section 표시가 있는 액자는 새 줄에서 시작하고, 그 위에 섹션 제목 자리를 둔다.
+      const sectionTitleGap = 32  // 앞 섹션 아이콘 영역과 제목 사이
+      const sectionTitleH = 56    // 제목과 그 아래 여백
+      let col = 0, rowY = padding, sectionTitleY = 0
+      frameSlots = framesData.map(({ text, section }) =>
+      {
+        if (col === cols || (section && col)) { col = 0; rowY += frameH + rowGap }
+        if (section) { sectionTitleY = rowY + sectionTitleGap; rowY = sectionTitleY + sectionTitleH }
+        return { text, x: padding + col++ * (frameW + spacing), y: rowY }
+      })
 
       // --- Canvas Sizing ---
       const canvasWrapper = canvas.parentElement
       const canvasW = frameW * cols + spacing * (cols - 1) + padding * 2
-      const canvasH = padding * 2 + frameH * rows + rowGap * (rows - 1) + bottomIconArea
+      const canvasH = rowY + frameH + bottomIconArea + padding
 
       // iOS 사파리는 캔버스 한 변이 8192px를 넘으면 그 영역을 제대로 래스터화하지 못해
       // 액자가 부분적으로 깜빡인다. 모바일 1열에서는 캔버스가 6000px 가까이 길어져
@@ -535,6 +568,8 @@
       const displayH = canvasH * fitScale
 
       canvasWrapper.style.width = displayW + 'px'
+      document.getElementById('section-title').style.transform =
+        `translate(${padding * fitScale}px, ${sectionTitleY * fitScale}px) scale(${fitScale})`
       canvasWrapper.style.paddingBottom = '0px'
 
       canvas.width = canvasW * dpr
@@ -545,7 +580,6 @@
       ctx.scale(dpr, dpr)
 
       // --- Initialize Frames ---
-      frameSlots = framesData.map(({ text }, i) => ({ text, x: cellX(i), y: cellY(i) }))
       previousFrames.forEach((frame, i) => initFrame(frameSlots[i].x, frameSlots[i].y, frame.text, frame))
       positionLoadingFrame()
 

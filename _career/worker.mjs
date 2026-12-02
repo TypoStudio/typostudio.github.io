@@ -60,8 +60,40 @@ async function openResume(secret) {
   return crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(sealed.iv) }, key, bytes(sealed.ciphertext))
 }
 
+async function notifyResumeView(env, request, viewedAt) {
+  const time = viewedAt.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' })
+  const ip = request.headers.get('CF-Connecting-IP') || '알 수 없음'
+  const { country, region, city } = request.cf ?? {}
+  const countryName = /^[A-Z]{2}$/.test(country) && country !== 'XX'
+    ? new Intl.DisplayNames(['ko'], { type: 'region' }).of(country) : null
+  const location = [...new Set([countryName, region, city].filter(Boolean))].join(' · ') || '알 수 없음'
+  const response = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY.trim()}`, 'Content-Type': 'application/json', 'User-Agent': 'TypoStudio/1.0' },
+    body: JSON.stringify({
+      from: 'TypoStudio <onboarding@resend.dev>',
+      to: [env.RESUME_NOTIFY_TO.trim()],
+      subject: '[TypoStudio] 이력서 열람 알림',
+      text: [
+        '인증을 마친 방문자에게 이력서를 제공했습니다.',
+        `열람 시각: ${time} (한국 시간)`,
+        `접속 IP: ${ip}`,
+        `추정 위치(IP 기준): ${location}`
+      ].join('\n')
+    }),
+    signal: AbortSignal.timeout(8000)
+  })
+  if (!response.ok) {
+    const detail = await response.json().catch(() => ({}))
+    const reason = /api key is invalid/i.test(detail.message) ? 'invalid API key' :
+      String(detail.name || 'unknown error').replace(/[^a-z_ ]/gi, '').slice(0,60)
+    throw new Error(`Resend HTTP ${response.status}: ${reason}`)
+  }
+  console.info('Resume notification accepted by Resend')
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url)
     const path = url.pathname
     if (request.method === 'GET' && (path === '/resume.css' || path === '/resume-custom.css')) {
@@ -114,7 +146,12 @@ export default {
         return notice('이력서를 열려면 사용자 확인이 필요합니다.', 403)
       }
       try {
-        return page(await openResume(env.RESUME_CONTENT_KEY), 200, { 'Set-Cookie': cookie('', 0) })
+        const response = page(await openResume(env.RESUME_CONTENT_KEY), 200, { 'Set-Cookie': cookie('', 0) })
+        if (env.RESEND_API_KEY && env.RESUME_NOTIFY_TO) {
+          ctx.waitUntil(notifyResumeView(env, request, new Date()).catch(error =>
+            console.error('Resume notification failed', error.message)))
+        }
+        return response
       } catch {
         return notice('현재 이력서를 열 수 없습니다. 잠시 후 다시 시도하십시오.', 503)
       }
