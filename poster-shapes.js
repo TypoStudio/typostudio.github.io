@@ -112,6 +112,13 @@ const posterShapes = {
     M72 164 H112 A6 6 0 0 1 112 176 H72 A6 6 0 0 1 72 164 Z
     M123 197 L134 186 L148 200 L177 161 L189 171 L148 220 Z`,
 
+  // The app icon: a rounded tile with a crossbarless A, a sparkle inside it and a bar beneath, cut from it.
+  ARIBASE: `
+    M62 30 H178 Q226 30 226 84 V216 Q226 270 178 270 H62 Q14 270 14 216 V84 Q14 30 62 30 Z
+    M67 185 L110 81 A11.3 12.8 0 0 1 130 81 L173 185 A11.3 12.8 0 0 1 153 196 L120 116 L87 196 A11.3 12.8 0 0 1 67 185 Z
+    M120.0 155.8 C123.0 169.8 126.7 173.9 139.0 177.4 C126.7 180.8 123.0 185.0 120.0 198.9 C117.0 185.0 113.3 180.8 101.0 177.4 C113.3 173.9 117.0 169.8 120.0 155.8 Z
+    M65 212 H175 A6.7 7.6 0 0 1 175 227 H65 A6.7 7.6 0 0 1 65 212 Z`,
+
   // A location pin carrying a football's central pentagon and edge panels.
   TRIPBALL: `
     M120 12 C180 12 222 55 222 114 C222 175 161 248 120 288
