@@ -104,6 +104,14 @@ const posterShapes = {
     C46 190 24 179 17 160 C10 137 23 114 45 109 Q51 107 58 108 L114 34
     Q117 13 145 13 Z`,
 
+  // The app icon: a rounded tile with three list lines and a check mark cut from it.
+  ISSUETRACKER: `
+    M58 24 H182 Q226 24 226 68 V232 Q226 276 182 276 H58 Q14 276 14 232 V68 Q14 24 58 24 Z
+    M72 92 H130 A6 6 0 0 1 130 104 H72 A6 6 0 0 1 72 92 Z
+    M72 128 H160 A6 6 0 0 1 160 140 H72 A6 6 0 0 1 72 128 Z
+    M72 164 H112 A6 6 0 0 1 112 176 H72 A6 6 0 0 1 72 164 Z
+    M123 197 L134 186 L148 200 L177 161 L189 171 L148 220 Z`,
+
   // A location pin carrying a football's central pentagon and edge panels.
   TRIPBALL: `
     M120 12 C180 12 222 55 222 114 C222 175 161 248 120 288

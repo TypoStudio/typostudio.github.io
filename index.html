@@ -281,6 +281,20 @@
         }
       },
       {
+        text: "ISSUE\nTRACKER", link: "https://issue-tracker.typostudio.dev",
+        repo: ["https://github.com/TypoStudio/issue-tracker", "https://github.com/TypoStudio/issue-tracker-desktop"],
+        palette: ["#2a4f9a", "#3e6fc4", "#4c8a63"],
+        // README excerpt and adaptation — https://github.com/TypoStudio/issue-tracker#readme
+        en: {
+          keywords: ["Issues", "Agents"], terms: ["releases", "docs", "approves", "server"],
+          passage: "Track issues, releases, docs and customer support in one self-hosted place. Start the whole stack on your own machine with one command. A built-in MCP server lets AI agents work on your issues, and their writes wait until a person approves them. Use the desktop app on its own with no server."
+        },
+        ko: {
+          title: "이슈\n트래커", keywords: ["이슈", "에이전트"], terms: ["배포", "문서", "승인", "서버"],
+          passage: "팀과 AI 에이전트가 함께 쓰는 자체 호스팅 이슈 트래커입니다. 이슈·배포·문서·고객지원을 한곳에서 다룹니다. 명령 한 줄로 전체 스택을 내 컴퓨터에 띄우고, Jira 식의 익숙한 흐름은 유지하되 덩치는 키우지 않았습니다. 내장 MCP 서버로 에이전트가 이슈를 다루고, 에이전트의 쓰기는 사람이 승인할 때까지 기다립니다. 데스크톱 앱의 단독버전으로 서버 없이 혼자 쓸 수도 있습니다."
+        }
+      },
+      {
         text: "TYPHOON\nLAB", link: "https://typhoon.typostudio.dev/", repo: "https://github.com/TypoStudio/typhoon-lab",
         palette: ["#24458d", "#6a509e", "#4286a2"],
         // README excerpt — https://github.com/TypoStudio/typhoon-lab#korean
@@ -696,11 +710,15 @@
 
       frames.push(frame)
       const project = frameByText[text]
-      if (project.repo) registerGithubIcon(fx + frameW / 2, fy + frameH + 28, frame)
+      // repo가 배열이면 액자 아래에 github 아이콘을 나란히 놓는다.
+      const repos = [project.repo].flat().filter(Boolean)
+      const iconGap = 44
+      repos.forEach((href, i) =>
+        registerGithubIcon(fx + frameW / 2 + (i - (repos.length - 1) / 2) * iconGap, fy + frameH + 28, frame, href))
       if (project.wip) wipIcons.push({ x: fx + frameW / 2, y: fy + frameH + 28, frame })
     }
 
-    function registerGithubIcon(x, y, frame)
+    function registerGithubIcon(x, y, frame, href)
     {
       githubIcons.push({
         x,
@@ -709,7 +727,7 @@
         radius: 20,
         frame,
         projectKey: frame.text,
-        href: frameByText[frame.text].repo
+        href
       })
     }
 
