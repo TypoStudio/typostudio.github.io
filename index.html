@@ -225,8 +225,10 @@
     <div id="loading-frame" class="loading-frame" role="status" aria-label="Loading gallery"></div>
     <h3 id="section-title" class="section-title">Work Portfolio</h3>
   </div>
-  <script defer src="./poster-shapes.js"></script>
-  <script defer src="./poster-type.js"></script>
+  <!-- 액자를 추가하면 ?v= 값을 올린다. GitHub Pages가 JS를 10분 캐시해서, 새 index.html과
+       예전 poster-shapes.js가 섞이면 새 액자의 모양이 없어 빈 액자로 그려진다. -->
+  <script defer src="./poster-shapes.js?v=20261218"></script>
+  <script defer src="./poster-type.js?v=20261218"></script>
   <script>
     // --- Global State ---
     const canvas = document.getElementById('canvas')
